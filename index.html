@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Index</title>
+<style>
+
+:root {
+  --main: #0077ff;
+  --accent: #ff6b35;
+  --bg: #f9f9f9;
+  --dark: #1a1a1a;
+  --muted: #666;
+}
+* {box-sizing:border-box;}
+body {margin:0;font-family:'Cairo',sans-serif;background:var(--bg);color:var(--dark);}
+header {background:linear-gradient(90deg,#0077ff,#00c6ff);color:#fff;padding:1rem;text-align:center;}
+nav a {color:#fff;margin:0 10px;text-decoration:none;font-weight:bold;}
+nav a:hover {text-decoration:underline;}
+main {padding:2rem;}
+.card {background:#fff;padding:1rem;margin:1rem;border-radius:10px;box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+button {background:var(--accent);color:white;border:none;padding:0.5rem 1rem;border-radius:8px;cursor:pointer;}
+button:hover {background:#ff4500;transform:scale(1.05);}
+footer {background:#222;color:#ccc;padding:1rem;text-align:center;margin-top:2rem;}
+img {max-width:100%;border-radius:8px;}
+input, textarea {width:100%;padding:0.5rem;margin:0.3rem 0;border:1px solid #ccc;border-radius:6px;}
+
+</style>
+</head>
+<body>
+<header>
+<h1>🌐 المتجر الإلكتروني</h1>
+<nav>
+<a href="index.html">الرئيسية</a>
+<a href="products.html">المنتجات</a>
+<a href="about.html">من نحن</a>
+<a href="contact.html">تواصل معنا</a>
+<a href="login.html">تسجيل الدخول</a>
+<a href="register.html">إنشاء حساب</a>
+<a href="cart.html">السلة 🛒</a>
+</nav>
+</header>
+<main>
+
+<div class="card"><h2>أهلاً بك في متجرنا</h2><p>أفضل المنتجات بين يديك ✨</p></div>
+<img src="https://via.placeholder.com/800x300?text=Hero+Image" alt="Hero">
+
+</main>
+<footer>
+<p>© 2025 جميع الحقوق محفوظة - المتجر الإلكتروني</p>
+</footer>
+<script>
+
+let cart = JSON.parse(localStorage.getItem('cart')||'[]');
+function addToCart(product) {
+    cart.push(product);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    alert(product + ' تمت إضافته للسلة');
+}
+function renderCart() {
+    let ul = document.getElementById('cartItems');
+    if(!ul) return;
+    ul.innerHTML = '';
+    cart.forEach((p,i)=>{ul.innerHTML += '<li>'+p+' <button onclick="removeCart('+i+')">حذف</button></li>';});
+}
+function removeCart(index){cart.splice(index,1);localStorage.setItem('cart',JSON.stringify(cart));renderCart();}
+function sendMessage(e){e.preventDefault();alert('تم إرسال الرسالة');e.target.reset();}
+function login(e){e.preventDefault();alert('تم تسجيل الدخول (محاكاة)');e.target.reset();}
+function register(e){e.preventDefault();alert('تم إنشاء الحساب (محاكاة)');e.target.reset();}
+document.addEventListener('DOMContentLoaded',()=>{renderCart();});
+
+</script>
+</body>
+</html>
